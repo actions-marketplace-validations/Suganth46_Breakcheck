@@ -30,6 +30,10 @@ async function main() {
   if (url && baseline && !/^[1-9]\d*$/.test(baseline)) throw new Error('Expected a saved baseline ID.');
   const args = ['compare','--format','github','--fail-on',core.getInput('fail-on') || 'breaking',
     '--on-missing-baseline',core.getInput('on-missing-baseline') || 'fail'];
+  const usage = core.getInput('usage');
+  if (usage) args.push('--usage', usage);
+  const replay = core.getInput('replay');
+  if (replay) args.push('--replay', replay);
   const runId = core.getInput('run-id');
   if (runId) args.push('--run-id',runId);
   return run([...args,'--',baseline || (url ? 'pinned' : ''),core.getInput('spec')], url && connected);
